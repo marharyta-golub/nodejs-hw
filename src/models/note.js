@@ -14,10 +14,10 @@ const noteSchema = new Schema(
     tag: {
       type: String,
       enum: TAGS,
-      index: true,
     },
   },
   { timestamps: true, versionKey: false },
 );
+noteSchema.index({ tag: 1 });
 
 export const Note = model('note', noteSchema);
